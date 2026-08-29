@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Scribble Party — Draw. Guess. Chaos.</title>
+<meta name="theme-color" content="#11131a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-shape one"></div><div class="bg-shape two"></div>
+<div id="toast" class="toast"></div>
+<main class="app">
+  <header class="topbar"><div class="brand"><span class="logo">✦</span><div><strong>Scribble Party</strong><small>draw · guess · chaos</small></div></div><div id="connection" class="connection"><i></i> Connecting…</div></header>
+
+  <section id="home" class="screen home-screen">
+    <div class="hero-card">
+      <div class="hero-copy"><span class="eyebrow">PRIVATE MULTIPLAYER PARTY</span><h1>Draw something.<br><span>Make them guess.</span></h1><p>Grab your friends, share one link and see who can turn terrible drawings into a leaderboard victory.</p>
+      <div class="feature-row"><span>🎨 Live drawing</span><span>⚡ Speed points</span><span>👥 Up to 12</span></div></div>
+      <div class="home-panel"><div class="panel-tabs"><button class="tab active" data-tab="create">Create room</button><button class="tab" data-tab="join">Join room</button></div>
+        <div id="create-form" class="tab-content"><label>Your name<input id="create-name" maxlength="18" placeholder="e.g. Adhyayan"></label><button id="create-btn" class="primary big">Create private room <span>→</span></button></div>
+        <div id="join-form" class="tab-content hidden"><label>Your name<input id="join-name" maxlength="18" placeholder="e.g. Alex"></label><label>Room code<input id="join-code" maxlength="6" placeholder="ABC123" autocomplete="off"></label><button id="join-btn" class="primary big">Join room <span>→</span></button></div>
+      </div>
+    </div>
+    <div class="how"><div><b>01</b><span>Create a room</span></div><div><b>02</b><span>Send the link</span></div><div><b>03</b><span>Draw & guess</span></div><div><b>04</b><span>Take the crown 👑</span></div></div>
+  </section>
+
+  <section id="lobby" class="screen hidden"><div class="section-head"><div><span class="eyebrow">ROOM LOBBY</span><h2>Get everyone in.</h2></div><button id="leave-lobby" class="ghost">Leave room</button></div>
+    <div class="lobby-grid"><div class="room-card card"><div class="room-code-label">INVITE CODE</div><div class="code-row"><strong id="room-code">------</strong><button id="copy-link" class="icon-btn" title="Copy invite link">⧉</button></div><button id="copy-link-wide" class="secondary">Copy invite link</button><div class="player-list" id="player-list"></div></div>
+      <div class="settings-card card"><div class="card-title"><div><span class="eyebrow">HOST CONTROLS</span><h3>Game settings</h3></div><span id="host-badge" class="pill">HOST</span></div>
+        <div class="setting-grid"><label>Rounds<select id="rounds"><option>2</option><option>3</option><option selected>5</option><option>7</option><option>10</option></select></label><label>Draw time<select id="drawtime"><option value="30">30 sec</option><option value="60">60 sec</option><option value="80" selected>80 sec</option><option value="120">120 sec</option><option value="180">180 sec</option></select></label></div>
+        <label>Custom words <span class="optional">optional</span><textarea id="custom-words" placeholder="pizza, cricket, superhero, ..."></textarea></label><label class="check"><input id="custom-only" type="checkbox"><span>Use custom words only</span></label>
+        <div id="settings-note" class="settings-note">Waiting for host…</div><button id="start-btn" class="primary big">Start game <span>→</span></button><button id="ready-btn" class="secondary full">Ready up</button>
+      </div></div>
+  </section>
+
+  <section id="game" class="screen hidden"><div class="game-top"><div class="round-pill">ROUND <b id="round-number">1</b>/<span id="round-total">5</span></div><div class="turn-status" id="turn-status">Choosing a word…</div><div class="timer" id="timer">80</div></div>
+    <div class="game-layout"><aside class="side left-side"><div class="side-head"><span>PLAYERS</span><b id="player-count">0/12</b></div><div id="scoreboard" class="scoreboard"></div></aside>
+      <div class="board-wrap"><div class="word-strip"><span id="artist-label">Someone</span><div id="word-display" class="word-display">_ _ _ _</div><span id="hint-label">Guess the drawing!</span></div><div class="canvas-card"><canvas id="canvas"></canvas><div id="word-choices" class="word-choices hidden"></div><div id="turn-overlay" class="turn-overlay hidden"></div></div><div id="toolbar" class="toolbar"><div class="colors" id="colors"></div><button class="tool active" data-tool="brush">Brush</button><button class="tool" data-tool="eraser">Eraser</button><input id="brush-size" type="range" min="2" max="28" value="7"><button id="clear-canvas" class="tool danger">Clear</button></div></div>
+      <aside class="side chat-side"><div class="side-head"><span>GUESSES</span><span class="live-dot">● LIVE</span></div><div id="chat" class="chat"></div><form id="guess-form" class="guess-form"><input id="guess-input" autocomplete="off" maxlength="60" placeholder="Type your guess…"><button>↵</button></form></aside>
+    </div>
+  </section>
+
+  <section id="results" class="screen hidden"><div class="results-card"><span class="eyebrow">GAME OVER</span><h2 id="winner-title">The winner is…</h2><div id="podium" class="podium"></div><button id="play-again" class="primary big">Play again <span>→</span></button><button id="back-home" class="ghost full">Back to home</button></div></section>
+</main>
+<script src="/socket.io/socket.io.js"></script><script src="app.js"></script>
+</body></html>
